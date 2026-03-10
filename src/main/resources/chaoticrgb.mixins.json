@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.hydroxios.chaoticrgb.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ModularChestpieceModelMixin",
+    "RenderModularChestpieceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

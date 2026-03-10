@@ -1,0 +1,12 @@
+{
+  "gui.chaoticrgb.open_color": "Chaotic RGB",
+  "screen.chaoticrgb.title": "Chaotic Chestpiece Color",
+  "screen.chaoticrgb.subtitle": "Module Shader Calibration",
+  "screen.chaoticrgb.red": "Red",
+  "screen.chaoticrgb.green": "Green",
+  "screen.chaoticrgb.blue": "Blue",
+  "screen.chaoticrgb.preview": "Preview",
+  "screen.chaoticrgb.reset": "Reset",
+  "screen.chaoticrgb.cancel": "Done",
+  "screen.chaoticrgb.fallback_hint": "Reset removes custom color and restores default shader behavior."
+}
