@@ -44,7 +44,7 @@ public abstract class RenderModularChestpieceMixin {
     private int chaoticrgb$redirectShieldColor(ShieldControlEntity shieldControl) {
         ItemStack stack = CHAOTICRGB$STACK.get();
         if (stack != null && DraconicBridge.isChaoticChestpiece(stack)) {
-            OptionalInt customColor = ChaoticColorData.getColor(stack);
+            OptionalInt customColor = ChaoticColorData.getShieldColor(stack);
             if (customColor.isPresent()) {
                 return customColor.getAsInt();
             }

@@ -36,8 +36,10 @@ public class ChaoticColorScreen extends Screen {
     private int blue;
     private int panelX;
     private int panelY;
+    private boolean yoloMode;
     private boolean pendingServerSync;
     private Button resetButton;
+    private Button yoloButton;
     private Button cancelButton;
     private int mouseX;
     private int mouseY;
@@ -53,6 +55,7 @@ public class ChaoticColorScreen extends Screen {
         this.hostStack = hostStack;
         OptionalInt saved = ChaoticColorData.getColor(this.hostStack);
         int color = saved.isPresent() ? ChaoticColorData.toRgb(saved.getAsInt()) : DEFAULT_RGB;
+        this.yoloMode = ChaoticColorData.isYoloMode(this.hostStack);
         this.red = (color >> 16) & 0xFF;
         this.green = (color >> 8) & 0xFF;
         this.blue = color & 0xFF;
@@ -81,11 +84,17 @@ public class ChaoticColorScreen extends Screen {
         resetButton = this.addRenderableWidget(
                 Button.builder(Component.translatable("screen.chaoticrgb.reset"), btn -> {
                     ChaoticColorData.clearColor(this.hostStack);
+                    this.yoloMode = false;
                     this.pendingServerSync = false;
-                    PacketDistributor.sendToServer(new ChaoticColorPayload(0, true));
+                    PacketDistributor.sendToServer(new ChaoticColorPayload(0, true, false));
                     this.minecraft.setScreen(parent);
                 })
                         .bounds(panelX + 14, buttonY, 80, 20)
+                        .build());
+
+        yoloButton = this.addRenderableWidget(
+                Button.builder(yoloButtonMessage(), btn -> toggleYoloMode())
+                        .bounds(panelX + 103, buttonY, 80, 20)
                         .build());
 
         cancelButton = this.addRenderableWidget(
@@ -139,6 +148,8 @@ public class ChaoticColorScreen extends Screen {
     }
 
     private void onSliderValueChanged() {
+        this.yoloMode = false;
+        updateYoloButtonMessage();
         ChaoticColorData.setColor(this.hostStack, composeRgb());
         this.pendingServerSync = true;
     }
@@ -147,8 +158,31 @@ public class ChaoticColorScreen extends Screen {
         if (!this.pendingServerSync) {
             return;
         }
-        PacketDistributor.sendToServer(new ChaoticColorPayload(composeRgb(), false));
+        PacketDistributor.sendToServer(new ChaoticColorPayload(composeRgb(), false, false));
         this.pendingServerSync = false;
+    }
+
+    private void toggleYoloMode() {
+        this.yoloMode = !this.yoloMode;
+        this.pendingServerSync = false;
+        if (this.yoloMode) {
+            ChaoticColorData.setYoloMode(this.hostStack, true);
+            PacketDistributor.sendToServer(new ChaoticColorPayload(composeRgb(), false, true));
+        } else {
+            ChaoticColorData.setColor(this.hostStack, composeRgb());
+            PacketDistributor.sendToServer(new ChaoticColorPayload(composeRgb(), false, false));
+        }
+        updateYoloButtonMessage();
+    }
+
+    private Component yoloButtonMessage() {
+        return Component.translatable(this.yoloMode ? "screen.chaoticrgb.yolo_on" : "screen.chaoticrgb.yolo_off");
+    }
+
+    private void updateYoloButtonMessage() {
+        if (this.yoloButton != null) {
+            this.yoloButton.setMessage(yoloButtonMessage());
+        }
     }
 
     private void drawBackdrop(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
@@ -206,6 +240,7 @@ public class ChaoticColorScreen extends Screen {
 
     private void drawFooterHint(GuiGraphics guiGraphics) {
         drawWidgetFrame(guiGraphics, resetButton);
+        drawWidgetFrame(guiGraphics, yoloButton);
         drawWidgetFrame(guiGraphics, cancelButton);
     }
 

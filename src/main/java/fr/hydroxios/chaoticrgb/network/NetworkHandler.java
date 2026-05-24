@@ -16,7 +16,7 @@ public final class NetworkHandler {
 
     @SubscribeEvent
     public static void register(final RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToServer(ChaoticColorPayload.TYPE, ChaoticColorPayload.STREAM_CODEC, NetworkHandler::handleColorUpdate);
     }
 
@@ -25,7 +25,7 @@ public final class NetworkHandler {
             if (!(context.player() instanceof ServerPlayer player)) {
                 return;
             }
-            boolean applied = DraconicBridge.applyColorToOpenMenu(player, payload.rgb(), payload.clear());
+            boolean applied = DraconicBridge.applyColorToOpenMenu(player, payload.rgb(), payload.clear(), payload.yoloMode());
             if (!applied) {
                 ChaoticRGB.LOGGER.debug("Ignored ChaoticRGB color packet because active menu/stack was invalid");
             }
