@@ -7,6 +7,8 @@
   "screen.chaoticrgb.blue": "Blue",
   "screen.chaoticrgb.preview": "Preview",
   "screen.chaoticrgb.reset": "Reset",
+  "screen.chaoticrgb.yolo_off": "YOLO: Off",
+  "screen.chaoticrgb.yolo_on": "YOLO: On",
   "screen.chaoticrgb.cancel": "Done",
   "screen.chaoticrgb.fallback_hint": "Reset removes custom color and restores default shader behavior."
 }

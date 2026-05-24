@@ -35,7 +35,7 @@ public abstract class ModularChestpieceModelMixin {
             float partialTicks
     ) {
         if (DraconicBridge.isChaoticChestpiece(stack)) {
-            OptionalInt customColor = ChaoticColorData.getColor(stack);
+            OptionalInt customColor = ChaoticColorData.getShieldColor(stack);
             if (customColor.isPresent()) {
                 return customColor.getAsInt();
             }

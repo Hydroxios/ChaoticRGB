@@ -47,7 +47,7 @@ public final class DraconicBridge {
         return CHAOTIC_CHESTPIECE_ID.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
-    public static boolean applyColorToOpenMenu(ServerPlayer player, int rgb, boolean clear) {
+    public static boolean applyColorToOpenMenu(ServerPlayer player, int rgb, boolean clear, boolean yoloMode) {
         AbstractContainerMenu menu = player.containerMenu;
         if (!isModularItemMenu(menu)) {
             return false;
@@ -62,6 +62,8 @@ public final class DraconicBridge {
 
             if (clear) {
                 ChaoticColorData.clearColor(hostStack);
+            } else if (yoloMode) {
+                ChaoticColorData.setYoloMode(hostStack, true);
             } else {
                 ChaoticColorData.setColor(hostStack, rgb);
             }
